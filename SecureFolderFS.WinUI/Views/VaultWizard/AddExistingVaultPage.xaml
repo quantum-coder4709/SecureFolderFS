@@ -8,6 +8,6 @@
     mc:Ignorable="d">
 
     <Grid>
-        <TextBlock Text="test" />
+        <TextBlock Text="Something something :)" />
     </Grid>
 </Page>

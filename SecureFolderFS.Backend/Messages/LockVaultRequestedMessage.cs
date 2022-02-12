@@ -1,11 +1,11 @@
 ﻿using CommunityToolkit.Mvvm.Messaging.Messages;
-using SecureFolderFS.Backend.Models;
+using SecureFolderFS.Backend.ViewModels;
 
 namespace SecureFolderFS.Backend.Messages
 {
-    public sealed class LockVaultRequestedMessage : ValueChangedMessage<VaultModel>
+    public sealed class LockVaultRequestedMessage : ValueChangedMessage<VaultViewModel>
     {
-        public LockVaultRequestedMessage(VaultModel value)
+        public LockVaultRequestedMessage(VaultViewModel value)
             : base(value)
         {
         }
