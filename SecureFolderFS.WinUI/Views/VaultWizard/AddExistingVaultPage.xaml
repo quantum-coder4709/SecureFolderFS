@@ -8,7 +8,7 @@
     Width="464"
     mc:Ignorable="d">
 
-    <Grid RowSpacing="8">
+    <Grid Padding="0,16,0,8" RowSpacing="8">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition />

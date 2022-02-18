@@ -1,7 +1,9 @@
 ﻿using CommunityToolkit.Mvvm.DependencyInjection;
 using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
+using SecureFolderFS.Backend.Messages;
 using SecureFolderFS.Backend.Services;
+using SecureFolderFS.Backend.Utils;
 using SecureFolderFS.Backend.ViewModels.Dialogs;
 using SecureFolderFS.Core.VaultDataStore;
 using SecureFolderFS.Core.VaultDataStore.VaultConfiguration;
@@ -22,7 +24,7 @@ namespace SecureFolderFS.Backend.ViewModels.Pages.VaultWizard
             {
                 if (SetProperty(ref _PathSourceText, value))
                 {
-                    CheckAvailability(value);
+                    DialogViewModel.IsPrimaryButtonEnabled = CheckAvailability(value);
                 }
             }
         }
@@ -32,16 +34,17 @@ namespace SecureFolderFS.Backend.ViewModels.Pages.VaultWizard
         public AddExistingVaultPageViewModel(IMessenger messenger, VaultWizardDialogViewModel dialogViewModel)
             : base(messenger, dialogViewModel)
         {
-            DialogViewModel.Title = "Add existing vault";
-            DialogViewModel.IsConfirmButtonVisible = true;
-
-            DialogViewModel.ConfirmCommand = new RelayCommand(Confirm);
+            DialogViewModel.PrimaryButtonClickCommand = new RelayCommand<HandledCallback?>(PrimaryButtonClick);
             BrowseForFolderCommand = new AsyncRelayCommand(BrowseForFolder);
         }
 
-        private void Confirm()
+        private void PrimaryButtonClick(HandledCallback? e)
         {
+            e?.Handle();
             DialogViewModel.VaultViewModel = new(new(), Path.GetDirectoryName(PathSourceText!)!);
+            
+            WeakReferenceMessenger.Default.Send(new AddVaultRequestedMessage(DialogViewModel.VaultViewModel));
+            Messenger.Send(new VaultWizardNavigationRequestedMessage(new VaultWizardFinishPageViewModel(Messenger, DialogViewModel)));
         }
 
         private async Task BrowseForFolder()
@@ -53,11 +56,11 @@ namespace SecureFolderFS.Backend.ViewModels.Pages.VaultWizard
             }
         }
 
-        private void CheckAvailability(string? path)
+        private bool CheckAvailability(string? path)
         {
             if (string.IsNullOrEmpty(path))
             {
-                DialogViewModel.IsConfirmButtonEnabled = false;
+                return false;
             }
 
             path = Path.Combine(Path.GetDirectoryName(path)!, SecureFolderFS.Core.Constants.VAULT_CONFIGURATION_FILENAME);
@@ -66,11 +69,11 @@ namespace SecureFolderFS.Backend.ViewModels.Pages.VaultWizard
                 using var fileStream = File.Open(path, FileMode.Open, FileAccess.Read, FileShare.Read);
 
                 var rawVaultConfiguration = RawVaultConfiguration.Load(fileStream);
-                DialogViewModel.IsConfirmButtonEnabled = VaultVersion.IsVersionSupported((VaultVersion)rawVaultConfiguration);
+                return VaultVersion.IsVersionSupported((VaultVersion)rawVaultConfiguration);
             }
             else
             {
-                DialogViewModel.IsConfirmButtonEnabled = false;
+                return false;
             }
         }
     }
