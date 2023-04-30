@@ -33,7 +33,7 @@ namespace SecureFolderFS.WinUI.Dialogs
             Hide();
         }
 
-        private void Licenses_OnLoaded(object sender, RoutedEventArgs e)
+        private void Licenses_Loaded(object sender, RoutedEventArgs e)
         {
             _ = ViewModel.InitAsync();
         }
