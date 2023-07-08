@@ -117,6 +117,15 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="AddExistingVault" xml:space="preserve">
+    <value>Dodaj istniejący sejf</value>
+  </data>
+  <data name="AddExistingVaultDescription" xml:space="preserve">
+    <value>Wybierz istniejący sejf ze swojego urządzenia</value>
+  </data>
+  <data name="AddNewVault" xml:space="preserve">
+    <value>Dodaj nowy sejf</value>
+  </data>
   <data name="AutoLock" xml:space="preserve">
     <value>Automatycznie zablokuj sejfy</value>
   </data>
@@ -129,11 +138,17 @@
   <data name="AutoStartDescription" xml:space="preserve">
     <value>Uruchom SecureFolderFS przy starcie systemu</value>
   </data>
+  <data name="Back" xml:space="preserve">
+    <value>Wstecz</value>
+  </data>
   <data name="Cancel" xml:space="preserve">
     <value>Anuluj</value>
   </data>
   <data name="Changelog" xml:space="preserve">
     <value>Lista zmian</value>
+  </data>
+  <data name="ChangelogCloseButton" xml:space="preserve">
+    <value>Wspaniale!</value>
   </data>
   <data name="ChangelogDescription" xml:space="preserve">
     <value>Zobacz najnowszą listę zmian dla tej wersji</value>
@@ -148,7 +163,10 @@
     <value>Zmień hasło używane do odblokowywania tego sejfu</value>
   </data>
   <data name="CheckForUpdates" xml:space="preserve">
-    <value>Sprawdź dostępność aktualizacji</value>
+    <value>Sprawdź aktualizacje</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Zamknij</value>
   </data>
   <data name="Confirm" xml:space="preserve">
     <value>Potwierdź</value>
@@ -171,6 +189,12 @@
   <data name="CopyVersionMessage" xml:space="preserve">
     <value>Wybierz wersję do skopiowania do schowka</value>
   </data>
+  <data name="CreateNewVault" xml:space="preserve">
+    <value>Utwórz nowy sejf</value>
+  </data>
+  <data name="CreateNewVaultDescription" xml:space="preserve">
+    <value>Utwórz nowy sejf SecureFolderFS</value>
+  </data>
   <data name="CurrentPassword" xml:space="preserve">
     <value>Obecne hasło</value>
   </data>
@@ -185,6 +209,9 @@
   </data>
   <data name="Downloading" xml:space="preserve">
     <value>Pobieranie {0}%</value>
+  </data>
+  <data name="Encryption" xml:space="preserve">
+    <value>Szyfrowanie</value>
   </data>
   <data name="EnterPassword" xml:space="preserve">
     <value>Wprowadź hasło</value>
@@ -261,6 +288,10 @@
   <data name="NewVault" xml:space="preserve">
     <value>Nowy sejf</value>
   </data>
+  <data name="NoEncryption" xml:space="preserve">
+    <value>Bez szyfrowania</value>
+    <comment>Used as an option when choosing vault encryption</comment>
+  </data>
   <data name="NoFolderSelected" xml:space="preserve">
     <value>Nie wybrano folderu</value>
   </data>
@@ -303,11 +334,21 @@
   <data name="RestoreLastSessionDescription" xml:space="preserve">
     <value>Rozpocznij na poprzednio wybranym sejfie</value>
   </data>
+  <data name="Retry" xml:space="preserve">
+    <value>Spróbuj ponownie</value>
+    <comment>Used to retry a failed action</comment>
+  </data>
   <data name="Search" xml:space="preserve">
     <value>Szukaj</value>
   </data>
   <data name="SelectVaultPath" xml:space="preserve">
     <value>Wybierz ścieżkę sejfu</value>
+  </data>
+  <data name="SetPassword" xml:space="preserve">
+    <value>Ustaw hasło</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Ustawienia</value>
   </data>
   <data name="SettingsAbout" xml:space="preserve">
     <value>O programie</value>
@@ -329,6 +370,9 @@
   </data>
   <data name="SocialDescription" xml:space="preserve">
     <value>Zapytaj, sugeruj i rozmawiaj o SecureFolderFS</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>Podsumowanie</value>
   </data>
   <data name="Telemetry" xml:space="preserve">
     <value>Włącz telemetrię</value>
@@ -374,6 +418,9 @@
   </data>
   <data name="VaultPropertiesDescription" xml:space="preserve">
     <value>Zobacz informacje o tym sejfie</value>
+  </data>
+  <data name="Version" xml:space="preserve">
+    <value>Wersja</value>
   </data>
   <data name="ViewOnGitHub" xml:space="preserve">
     <value>Zobacz na GitHub</value>
